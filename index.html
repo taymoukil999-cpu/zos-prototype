@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>ZOS prototype 0.0.2.13</title>
+<meta name="theme-color" content="#0b0e14">
+<meta name="description" content="ZOS prototype 0.0.2.13 — cross-platform Web OS">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ZOS">
+<link rel="stylesheet" href="css/os.css">
+</head>
+<body data-theme="dark" data-wall="0">
+<div id="brightness"></div>
+
+<!-- BOOT -->
+<section id="boot" aria-label="Boot">
+  <div class="boot-logo">Z</div>
+  <h1>ZOS <span>prototype</span></h1>
+  <p class="ver">0.0.2.13</p>
+  <div class="boot-bar"><i id="bootFill"></i></div>
+  <ul id="bootChecks"></ul>
+</section>
+
+<!-- LOCK -->
+<section id="lock" class="hidden" aria-label="Lock screen">
+  <div class="lock-clock" id="lockClock">--:--</div>
+  <div class="lock-date" id="lockDate"></div>
+  <div class="lock-status" id="lockStatus"></div>
+  <button id="unlockBtn">Unlock ↑</button>
+  <p class="hint">ZOS prototype 0.0.2.13</p>
+</section>
+
+<!-- DESKTOP / SPRINGBOARD -->
+<main id="desktop" class="hidden">
+  <div id="topbar">
+    <button id="topLogo" title="About ZOS">Z</button>
+    <span id="topApp">Desktop</span>
+    <span class="spacer"></span>
+    <span id="topNet" title="Network"></span>
+    <span id="topBatt" title="Battery"></span>
+    <span id="topClock"></span>
+    <button id="topFs" title="Fullscreen">⛶</button>
+    <button id="topLock" title="Lock">🔒</button>
+  </div>
+
+  <div id="iconGrid"></div>
+  <div id="pageDots"></div>
+  <div id="windows"></div>
+
+  <nav id="taskbar">
+    <button id="startBtn">Z&nbsp;Start</button>
+    <div id="taskApps"></div>
+    <span class="spacer"></span>
+    <span id="taskClock"></span>
+  </nav>
+
+  <div id="startMenu" class="hidden">
+    <input id="startSearch" type="search" placeholder="Search apps…" autocomplete="off">
+    <div id="startList"></div>
+    <div class="start-foot">
+      <span>ZOS prototype 0.0.2.13</span>
+      <button id="startLock">Lock</button>
+      <button id="startRestart">Restart</button>
+    </div>
+  </div>
+
+  <nav id="dock"></nav>
+  <div id="homeBar" title="Home"></div>
+  <div id="toasts"></div>
+</main>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

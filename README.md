@@ -38,6 +38,13 @@ JavaScript (ES modules) — **no build step**, so GitHub Pages serves it as-is.
   `xcodebuild CODE_SIGNING_ALLOWED=NO`, packages **`ZOS-prototype-0.0.2.13.ipa`**,
   uploads artifact (+ Release asset on `v*` tags). See `ios/README.md`.
 - Unsigned IPA → TrollStore, or sign/sideload with your own Apple ID.
+- **Run it:** repo → **Actions** → **Build ZOS prototype IPA** → **Run workflow**
+  (branch `main`). When the run finishes green, open it → **Artifacts** →
+  download **`ZOS-prototype-0.0.2.13-ipa`** → unzip → `ZOS-prototype-0.0.2.13.ipa`.
+- **Install:** TrollStore → **+** → pick the IPA. It is unsigned, so a stock
+  iPhone without TrollStore must sign/sideload it (AltStore/Sideloadly, own
+  Apple ID) — it does not install by itself. Capacitor shell: the Web OS runs
+  inside a native wrapper, it does not replace iOS.
 
 ## Honest limits
 - A Web OS runs **on top of** Windows/iOS; it cannot replace them.

@@ -1,0 +1,18 @@
+{
+  "dependencies": {
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/ios": "^6.0.0"
+  },
+  "description": "ZOS prototype 0.0.2.13 \u2014 cross-platform Web OS (laptop + iPhone), PWA + Capacitor IPA pipeline",
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0"
+  },
+  "name": "zos-prototype",
+  "private": true,
+  "scripts": {
+    "cap:sync": "npm run sync-web && npx cap sync ios",
+    "serve": "npx --yes serve .",
+    "sync-web": "mkdir -p www && cp -r index.html manifest.json sw.js css js icons www/"
+  },
+  "version": "0.0.2"
+}

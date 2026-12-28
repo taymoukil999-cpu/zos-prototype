@@ -22,15 +22,14 @@ JavaScript (ES modules) — **no build step**, so GitHub Pages serves it as-is.
 - Everything persists in `localStorage` + IndexedDB. No external libraries/fonts/CDNs
   (embedded tool iframes excepted).
 
-## Phase 2 — PWA + GitHub Pages (free hosting)
-- `manifest.json` + `sw.js` (versioned cache `zos-0.0.2.13`) + Apple touch icon/meta:
-  open the live URL in Safari → **Share → Add to Home Screen** → borderless fullscreen,
-  works offline after first load.
-- **Pages setup (one click, repo owner only):** repo **Settings → Pages → Build and
-  deployment → Source: Deploy from a branch → Branch: `main`, folder: `/ (root)` → Save.**
-  Static files live at repo root (`.nojekyll` included); no deploy workflow needed.
-- Expected URL after enabling: https://taymoukil999-cpu.github.io/zos-prototype/
-  *(expected, not live until the repo exists and Pages is enabled)*
+## Phase 2 — PWA + GitHub Pages (free hosting) ✅
+- **Launch (laptop):** https://taymoukil999-cpu.github.io/zos-prototype/
+  Open it, click/swipe up to unlock. Chrome/Edge can also install it as an app.
+- **Launch (iPhone):** open the same URL in **Safari** → **Share → Add to Home
+  Screen** → open the ZOS icon for borderless fullscreen. Works offline after
+  first load (`manifest.json` + `sw.js`, versioned cache `zos-0.0.2.13`).
+- Pages serves branch `main`, folder `/ (root)` (`.nojekyll` included); every push
+  to `main` redeploys automatically, no workflow needed.
 
 ## Phase 3 — Automated unsigned IPA (GitHub Actions)
 - Capacitor config (`com.ztr.zosprototype`, webDir `www/`) + `package.json`.

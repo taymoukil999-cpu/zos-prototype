@@ -1,0 +1,72 @@
+name: Build ZOS prototype IPA
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Sync web assets into www/
+        run: npm run sync-web
+
+      - name: Add iOS project if missing, then sync
+        run: |
+          if [ ! -d ios/App ]; then
+            npx cap add ios
+          fi
+          npx cap sync ios
+
+      - name: Set iOS deployment target 15.0
+        run: |
+          PBX=$(find ios -name project.pbxproj | head -1)
+          echo "Patching $PBX"
+          sed -i '' 's/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]*/IPHONEOS_DEPLOYMENT_TARGET = 15.0/g' "$PBX" || true
+
+      - name: Build unsigned .app
+        run: |
+          cd ios/App
+          xcodebuild -workspace App.xcworkspace -scheme App -configuration Release \
+            -sdk iphoneos -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
+
+      - name: Package unsigned IPA
+        run: |
+          APP=$(find ios/App/build -name "*.app" -type d | head -1)
+          echo "App bundle: $APP"
+          mkdir -p Payload
+          cp -r "$APP" Payload/
+          zip -r ZOS-prototype-0.0.2.13.ipa Payload
+          ls -lh ZOS-prototype-0.0.2.13.ipa
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZOS-prototype-0.0.2.13-ipa
+          path: ZOS-prototype-0.0.2.13.ipa
+
+      - name: Attach to GitHub Release (tags only)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ZOS-prototype-0.0.2.13.ipa
+          body: |
+            ZOS prototype 0.0.2.13 — unsigned IPA.
+            Install with TrollStore, or sign/sideload it (AltStore/Sideloadly) with your own Apple ID.
+            Unsigned IPAs do not install by themselves on a stock iPhone.
